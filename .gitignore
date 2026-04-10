@@ -26,6 +26,16 @@ SHARED_DIRECTORY.md
 SHARED_DIRECTORY_SUMMARY.md
 CLIPBOARD_COPY_PASTE.md
 CLIPBOARD_QUICK_START.md
+BUILD_STATUS_CURRENT.md
+BUILD_REPORT_*.md
+PROJECT_STATE_*.md
+SYSCTL_PERFORMANCE.md
+
+# i2pd files (removed - not included in build)
+config/i2pd/
+config/systemd/i2pd.service
+config/applications/bqo-i2p.desktop
+scripts/network/bqo-i2p.sh
 
 # Temporary scripts (not part of project)
 check-all-packages.sh
