@@ -41,6 +41,7 @@ scripts/network/bqo-i2p.sh
 check-all-packages.sh
 monitor-build.sh
 clean_docker.sh
+git-push-auto.sh
 /tmp/
 
 # Host data directories (never commit user data!)

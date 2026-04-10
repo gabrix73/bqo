@@ -132,7 +132,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ============================================================================
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openbox obconf \
-    xfce4-session xfce4-settings xfce4-panel \
+    xfce4-session xfce4-settings xfce4-panel xfwm4 xfdesktop4 \
     tint2 conky-std \
     rofi dmenu \
     nitrogen feh \
