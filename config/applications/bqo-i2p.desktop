@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=👁️ I2P Mode
+Comment=Route traffic through I2P
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-i2p.sh
+Icon=network-server
+Terminal=false
+Categories=Network;Security;

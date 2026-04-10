@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=VaporDrop File Transfer
+Comment=Anonymous file transfer up to 1GB (Onion)
+Exec=torbrowser-launcher http://mwgnkmbbgziasslmbqwo5qaeuxpftjbe63y6li62vijk3lpd23a66oyd.onion/
+Icon=folder-download
+Type=Application
+Categories=Network;FileTransfer;
+Terminal=false
+StartupNotify=true

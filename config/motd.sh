@@ -1,0 +1,10 @@
+#!/bin/bash
+echo ""
+echo "  ____   ___    ___  "
+echo " | __ ) / _ \\  / _ \\ "
+echo " |  _ \\| | | || | | |"
+echo " | |_) | |_| || |_| |"
+echo " |____/ \\__\\_\\ \\___/ "
+echo ""
+echo " Boîte Qui Oublie - Privacy System"
+echo ""

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SearXNG Web Search
+Comment=Privacy-respecting metasearch engine
+Exec=torbrowser-launcher https://search.virebent.art/
+Icon=system-search
+Type=Application
+Categories=Network;WebBrowser;
+Terminal=false
+StartupNotify=true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=VFACE Identicons
+Comment=Generate and verify visual identity fingerprints
+Exec=torbrowser-launcher https://identicons.virebent.art/
+Icon=avatar-default
+Type=Application
+Categories=Network;Utility;Graphics;
+Terminal=false
+StartupNotify=true

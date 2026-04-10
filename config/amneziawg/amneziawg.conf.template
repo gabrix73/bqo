@@ -1,0 +1,25 @@
+# AmneziaWG Configuration Template
+# Copy to ~/.awg/awg0.conf and fill in your values
+
+[Interface]
+PrivateKey = <your-private-key>
+Address = 10.0.0.2/24
+Table = off
+
+# AmneziaWG Obfuscation Settings
+Jc = 4
+Jmin = 40
+Jmax = 70
+S1 = 0
+S2 = 0
+H1 = 1
+H2 = 2
+H3 = 3
+H4 = 4
+
+[Peer]
+PublicKey = <server-public-key>
+PresharedKey = <optional-preshared-key>
+Endpoint = <server-ip>:443
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25

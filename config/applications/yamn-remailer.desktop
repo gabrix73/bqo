@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=YAMN Anonymous Remailer
+Comment=Torified email/usenet anonymous remailer web client
+Exec=torbrowser-launcher http://ai63yqfo2wu2j3ey7nmatyel52jjvcmfg4e4kkxp2y7x3bc6nue6czyd.onion:4343/
+Icon=mail-forward
+Type=Application
+Categories=Network;Email;News;
+Terminal=false
+StartupNotify=true

@@ -1,0 +1,29 @@
+[Unit]
+Description=I2P Router (C++ implementation)
+Documentation=https://i2pd.readthedocs.io/en/latest/
+After=network.target
+
+[Service]
+Type=simple
+User=i2pd
+Group=i2pd
+RuntimeDirectory=i2pd
+StateDirectory=i2pd
+LogsDirectory=i2pd
+ExecStart=/usr/local/bin/i2pd --conf=/etc/i2pd/i2pd.conf
+ExecReload=/bin/kill -HUP $MAINPID
+KillSignal=SIGQUIT
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+PrivateTmp=yes
+ProtectSystem=full
+NoNewPrivileges=true
+PrivateDevices=yes
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,169 @@
+/* BQO Rofi Configuration */
+/* Dark theme, privacy-focused */
+
+configuration {
+    modi: "drun,run,ssh";
+    font: "Hack 10";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "Applications";
+    display-run: "Run";
+    display-ssh: "SSH";
+    drun-display-format: "{name}";
+    disable-history: false;
+    sidebar-mode: false;
+    terminal: "xfce4-terminal";
+    ssh-client: "ssh";
+    ssh-command: "{terminal} -e {ssh-client} {host}";
+}
+
+* {
+    background-color: #2d2d2d;
+    border-color: #4d4d4d;
+    text-color: #eeeeee;
+    spacing: 0;
+    width: 512px;
+}
+
+window {
+    transparency: "real";
+    background-color: #2d2d2ddd;
+    border: 1px;
+    border-color: #4d4d4d;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+mainbox {
+    border: 0;
+    padding: 0;
+}
+
+message {
+    border: 1px dash 0px 0px;
+    border-color: #4d4d4d;
+    padding: 8px;
+}
+
+textbox {
+    text-color: #eeeeee;
+}
+
+listview {
+    fixed-height: 0;
+    border: 1px dash 0px 0px;
+    border-color: #4d4d4d;
+    spacing: 2px;
+    scrollbar: true;
+    padding: 8px 0px 0px;
+    lines: 10;
+}
+
+element {
+    border: 0;
+    padding: 4px;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+}
+
+element.normal.normal {
+    background-color: #2d2d2d;
+    text-color: #eeeeee;
+}
+
+element.normal.urgent {
+    background-color: #d64937;
+    text-color: #ffffff;
+}
+
+element.normal.active {
+    background-color: #5d8aa8;
+    text-color: #ffffff;
+}
+
+element.selected.normal {
+    background-color: #5d8aa8;
+    text-color: #ffffff;
+}
+
+element.selected.urgent {
+    background-color: #e65947;
+    text-color: #ffffff;
+}
+
+element.selected.active {
+    background-color: #6d9ab8;
+    text-color: #ffffff;
+}
+
+element.alternate.normal {
+    background-color: #2d2d2d;
+    text-color: #eeeeee;
+}
+
+element.alternate.urgent {
+    background-color: #2d2d2d;
+    text-color: #d64937;
+}
+
+element.alternate.active {
+    background-color: #2d2d2d;
+    text-color: #5d8aa8;
+}
+
+scrollbar {
+    width: 4px;
+    border: 0;
+    handle-width: 8px;
+    padding: 0;
+    handle-color: #5d8aa8;
+}
+
+sidebar {
+    border: 1px dash 0px 0px;
+    border-color: #4d4d4d;
+}
+
+button {
+    spacing: 0;
+    text-color: #eeeeee;
+}
+
+button.selected {
+    background-color: #5d8aa8;
+    text-color: #ffffff;
+}
+
+inputbar {
+    spacing: 0;
+    text-color: #eeeeee;
+    padding: 4px;
+    children: [ prompt,textbox-prompt-colon,entry,case-indicator ];
+}
+
+case-indicator {
+    spacing: 0;
+    text-color: #eeeeee;
+}
+
+entry {
+    spacing: 0;
+    text-color: #eeeeee;
+    placeholder-color: #888888;
+    placeholder: "Search...";
+}
+
+prompt {
+    spacing: 0;
+    text-color: #5d8aa8;
+}
+
+textbox-prompt-colon {
+    expand: false;
+    str: ":";
+    margin: 0px 4px 0px 0px;
+    text-color: #5d8aa8;
+}

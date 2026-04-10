@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=NoShiTalk Anonymous Chat
+Comment=Anonymous ephemeral chat (Onion)
+Exec=torbrowser-launcher http://kc6ewcoopny4zpwq2oruockwhyiiftgkzwxbmgsdprcg5vuv5vv5nyid.onion:8088/
+Icon=user-available
+Type=Application
+Categories=Network;InstantMessaging;
+Terminal=false
+StartupNotify=true

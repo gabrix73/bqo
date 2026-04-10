@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=📊 Network Status
+Comment=Check current network mode
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-status.sh
+Icon=network-idle
+Terminal=false
+Categories=Network;

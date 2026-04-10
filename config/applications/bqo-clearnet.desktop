@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🌐 Clearnet Mode
+Comment=Direct connection (no anonymity)
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-clearnet.sh
+Icon=network-wired
+Terminal=false
+Categories=Network;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Anonymous IRC Web Client
+Comment=TCPReset IRC web interface (Onion)
+Exec=torbrowser-launcher http://2xz3ngedsne2ngd3blpgnrqmeitffnzsnjacdjinu63yi5tjcyfitbid.onion/
+Icon=internet-chat
+Type=Application
+Categories=Network;Chat;
+Terminal=false
+StartupNotify=true

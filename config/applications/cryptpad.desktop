@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=CryptPad Office Suite
+Comment=Encrypted collaborative office suite
+Exec=torbrowser-launcher https://cryptpad.virebent.art
+Icon=libreoffice-writer
+Type=Application
+Categories=Office;Network;
+Terminal=false
+StartupNotify=true

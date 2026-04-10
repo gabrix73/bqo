@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Forbidden Archives Blog
+Comment=Anonymous blogging system (Onion)
+Exec=torbrowser-launcher http://n5ry24fweklbn562o7fnyefanygtwxlgi7aevn26huuxqlsftxy5ljqd.onion/
+Icon=text-html
+Type=Application
+Categories=Network;WebDevelopment;
+Terminal=false
+StartupNotify=true

@@ -1,0 +1,18 @@
+# BQO Bashrc
+export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+export HISTSIZE=1000
+export HISTFILESIZE=2000
+export HISTCONTROL=ignoreboth
+
+alias ll='ls -la'
+alias la='ls -A'
+alias l='ls -CF'
+alias bqo-tor='/home/bqo/bin/bqo-tor.sh'
+alias bqo-awg='/home/bqo/bin/bqo-awg.sh'
+alias bqo-status='/home/bqo/bin/bqo-status.sh'
+alias bqo-panic='/home/bqo/bin/bqo-panic.sh'
+
+# Show MOTD on login
+[[ -f ~/.config/motd.sh ]] && bash ~/.config/motd.sh
+
+PS1='\[\033[01;32m\]bqo@box\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '

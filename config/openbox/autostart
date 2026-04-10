@@ -1,0 +1,35 @@
+#!/bin/bash
+# BQO Openbox Autostart Script
+# Executed when Openbox starts
+
+# Compositor (transparency and effects)
+picom -b &
+
+# Panel
+tint2 &
+
+# System monitor (Conky)
+sleep 2
+conky -c ~/.config/conky/conky.conf &
+
+# Wallpaper
+feh --bg-scale ~/.config/wallpaper.png &
+
+# Network Manager applet (WiFi management)
+nm-applet &
+
+# Clipboard manager
+xfce4-clipman &
+
+# PolicyKit authentication agent
+/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &
+
+# Show network status in terminal at startup
+sleep 3
+xfce4-terminal --hold -e "bash -c '~/.config/motd.sh; ~/bin/bqo-status.sh'" &
+
+# Restore previous session's network mode (if any)
+# This is optional - can be disabled if you prefer manual activation
+# ~/bin/bqo-restore-network.sh &
+
+# End of autostart

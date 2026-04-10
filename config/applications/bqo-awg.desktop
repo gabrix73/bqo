@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🛡️ AmneziaWG
+Comment=Connect to AmneziaWG VPN
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-awg.sh
+Icon=network-vpn
+Terminal=false
+Categories=Network;Security;

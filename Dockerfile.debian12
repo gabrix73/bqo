@@ -1,0 +1,428 @@
+# ============================================================================
+# BQO - Boîte Qui Oublie
+# Debian 13 Trixie + Openbox - Privacy-Focused Development Environment
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# STAGE 1: Builder - Compile AmneziaWG, I2Pd, and download binaries
+# ----------------------------------------------------------------------------
+FROM debian:bookworm AS builder
+
+ARG GO_VERSION=1.24.4
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV GOPATH=/go
+ENV PATH="/usr/local/go/bin:${GOPATH}/bin:${PATH}"
+ENV CGO_ENABLED=0
+
+# Build dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gcc g++ make cmake \
+    git curl wget ca-certificates file pkg-config \
+    libmnl-dev libelf-dev \
+    libboost-system-dev libboost-filesystem-dev \
+    libboost-program-options-dev libboost-date-time-dev \
+    libssl-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Go (hardcoded amd64 for now, can be parameterized)
+RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | tar -C /usr/local -xzf - && \
+    /usr/local/go/bin/go version
+
+WORKDIR /build
+
+# ============================================================================
+# BUILD AMNEZIAWG-GO (userspace implementation)
+# ============================================================================
+RUN echo "=== BUILDING AMNEZIAWG-GO ===" && \
+    git clone --depth 1 https://github.com/amnezia-vpn/amneziawg-go.git && \
+    cd amneziawg-go && \
+    /usr/local/go/bin/go build -v -ldflags="-s -w" -trimpath -o /build/amneziawg-go-bin . && \
+    ls -la /build/amneziawg-go-bin && \
+    file /build/amneziawg-go-bin && \
+    echo "=== AMNEZIAWG-GO BUILD COMPLETE ==="
+
+# ============================================================================
+# BUILD AMNEZIAWG-TOOLS (awg, awg-quick)
+# ============================================================================
+RUN echo "=== BUILDING AMNEZIAWG-TOOLS ===" && \
+    git clone --depth 1 https://github.com/amnezia-vpn/amneziawg-tools.git && \
+    cd amneziawg-tools/src && \
+    make && \
+    cp wg /build/awg && \
+    cp wg-quick/linux.bash /build/awg-quick && \
+    chmod +x /build/awg /build/awg-quick && \
+    ls -la /build/awg /build/awg-quick && \
+    file /build/awg && \
+    echo "=== AMNEZIAWG-TOOLS BUILD COMPLETE ==="
+
+# Final verification in builder
+RUN echo "=== BUILDER FINAL CHECK ===" && \
+    ls -la /build/ && \
+    test -f /build/amneziawg-go-bin && echo "amneziawg-go-bin EXISTS" || exit 1 && \
+    test -f /build/awg && echo "awg EXISTS" || exit 1 && \
+    test -f /build/awg-quick && echo "awg-quick EXISTS" || exit 1
+
+# ----------------------------------------------------------------------------
+# STAGE 2: Runtime - Debian 12 Bookworm + Openbox
+# ----------------------------------------------------------------------------
+FROM debian:bookworm AS runtime
+
+ARG TARGETARCH
+ENV DEBIAN_FRONTEND=noninteractive
+
+# ============================================================================
+# OFFICIAL DEBIAN REPOSITORIES SETUP
+# ============================================================================
+
+# Base APT setup
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    apt-transport-https ca-certificates curl wget gnupg2 apt-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Add Tor Project official repository
+RUN wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | \
+    gpg --dearmor > /usr/share/keyrings/tor-archive-keyring.gpg && \
+    echo "Types: deb deb-src\nURIs: https://deb.torproject.org/torproject.org\nSuites: bookworm\nComponents: main\nSigned-By: /usr/share/keyrings/tor-archive-keyring.gpg" \
+    > /etc/apt/sources.list.d/tor.sources
+
+# debian.griffo.io removed (GPG key invalid)
+
+# ============================================================================
+# CORE SYSTEM & SECURITY PACKAGES
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash sudo procps psmisc coreutils util-linux file less \
+    locales tzdata ca-certificates \
+    iptables iproute2 iputils-ping dnsutils bind9-host \
+    apparmor apparmor-utils ufw \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# PRIVACY & CRYPTO TOOLS
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gnupg gnupg-agent pinentry-gtk2 \
+    secure-delete bleachbit firejail \
+    mat2 libimage-exiftool-perl \
+    onionshare \
+    age \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# NETWORKING & ANONYMITY
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tor tor-geoipdb torsocks proxychains4 deb.torproject.org-keyring \
+    privoxy stunnel4 sshuttle \
+    curl wget socat netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# NETWORK ANALYSIS (non-offensive, Debian official only)
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    nmap arp-scan netdiscover \
+    wireshark tshark tcpdump \
+    traceroute whois \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# OPENBOX DESKTOP ENVIRONMENT + XFCE4 SESSION
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openbox obconf \
+    xfce4-session xfce4-settings xfce4-panel \
+    tint2 conky-std \
+    rofi dmenu \
+    nitrogen feh \
+    picom \
+    lxappearance \
+    thunar thunar-volman thunar-archive-plugin thunar-media-tags-plugin \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# GUI APPLICATIONS
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    mousepad xfce4-terminal \
+    ristretto gpicview \
+    galculator \
+    onboard \
+    network-manager network-manager-gnome \
+    zenity yad \
+    xclip xsel \
+    && rm -rf /var/lib/apt/lists/*
+
+# Note: torbrowser-launcher not available in Debian Bookworm
+# Download Tor Browser manually from https://www.torproject.org/download/
+
+# ============================================================================
+# THEMES & FONTS
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    greybird-gtk-theme arc-theme papirus-icon-theme adwaita-icon-theme \
+    fonts-noto fonts-hack fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# X11 & DISPLAY
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    xorg x11-xserver-utils x11-utils \
+    xserver-xephyr \
+    dbus-x11 at-spi2-core \
+    libgl1 libgl1-mesa-dri \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# UTILITIES
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tmux screen htop btop ncdu tree \
+    vim nano \
+    zip unzip p7zip-full xz-utils \
+    pcscd pcsc-tools libpcsclite1 \
+    lsof plocate acl \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# COMMUNICATION & MESSAGING
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gajim gajim-omemo gajim-openpgp \
+    hexchat hexchat-plugins \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# BROWSERS (Privacy-Focused)
+# ============================================================================
+# Note: chromium and falkon not available in Debian Bookworm repos
+# Install manually via flatpak or download binaries if needed
+
+# ============================================================================
+# PRIVACY & STEGANOGRAPHY TOOLS
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tomb \
+    steghide \
+    qrencode qpdf \
+    recoll \
+    argon2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# DEVELOPMENT ENVIRONMENTS
+# ============================================================================
+
+# Python 3
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip python3-venv python3-dev \
+    python3-setuptools python3-wheel \
+    && rm -rf /var/lib/apt/lists/*
+
+# Go (latest from Debian - 1.22+)
+ARG GO_VERSION=1.24.4
+RUN ARCH=$(case "${TARGETARCH}" in "amd64") echo "amd64" ;; "arm64") echo "arm64" ;; *) echo "amd64" ;; esac) && \
+    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${ARCH}.tar.gz" | tar -C /usr/local -xzf -
+
+# Node.js (from Debian - 20+)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    nodejs npm \
+    && rm -rf /var/lib/apt/lists/*
+
+# Rust (via rustup - preferred method)
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal && \
+    . $HOME/.cargo/env
+
+# Perl (official Debian)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    perl perl-base libperl-dev perl-doc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Zig - not available in Debian Bookworm repos
+# Install manually if needed from https://ziglang.org/download/
+
+# Additional modern dev tools - not available in Debian Bookworm
+# (lazygit, yazi, eza, fzf were from debian.griffo.io which is no longer available)
+# Install manually if needed
+
+# Build tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gcc g++ make git cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# COPY COMPILED BINARIES FROM BUILDER
+# ============================================================================
+COPY --from=builder /build/amneziawg-go-bin /usr/local/bin/amneziawg-go
+COPY --from=builder /build/awg /usr/local/bin/awg
+COPY --from=builder /build/awg-quick /usr/local/bin/awg-quick
+
+# Set permissions
+RUN chmod +x /usr/local/bin/amneziawg-go /usr/local/bin/awg /usr/local/bin/awg-quick
+
+# Verify installations
+RUN echo "=== Verifying compiled binaries ===" && \
+    ls -la /usr/local/bin/awg* /usr/local/bin/amneziawg* && \
+    /usr/local/bin/awg --version 2>&1 || echo "awg ready"
+
+# ============================================================================
+# DOWNLOAD NYM & DNSCRYPT-PROXY
+# ============================================================================
+
+# DNSCrypt-proxy
+RUN ARCH=$(case "${TARGETARCH}" in "amd64") echo "linux_x86_64" ;; "arm64") echo "linux_arm64" ;; *) echo "linux_x86_64" ;; esac) && \
+    curl -fsSL "https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.5/dnscrypt-proxy-${ARCH}-2.1.5.tar.gz" | \
+    tar -xzf - -C /tmp && mv /tmp/linux-*/dnscrypt-proxy /usr/local/bin/ && chmod +x /usr/local/bin/dnscrypt-proxy && \
+    rm -rf /tmp/linux-* && mkdir -p /etc/dnscrypt-proxy
+
+# Nym SOCKS5 Client
+RUN ARCH=$(case "${TARGETARCH}" in "amd64") echo "x86_64-unknown-linux-gnu" ;; "arm64") echo "aarch64-unknown-linux-gnu" ;; *) echo "x86_64-unknown-linux-gnu" ;; esac) && \
+    NYM_VERSION="2026.1-niolo" && \
+    echo "Downloading Nym SOCKS5 client ${NYM_VERSION}..." && \
+    curl -fsSL "https://github.com/nymtech/nym/releases/download/nym-binaries-v${NYM_VERSION}/nym-socks5-client" \
+        -o /usr/local/bin/nym-socks5-client && \
+    chmod +x /usr/local/bin/nym-socks5-client && \
+    echo "Nym SOCKS5 client installed" || \
+    echo "Warning: nym-socks5-client download failed - will need manual install"
+
+# ============================================================================
+# CH1FFR3PUNK TOOLS - Clone repositories (user will compile manually)
+# ============================================================================
+RUN mkdir -p /opt/ch1ffr3punk && \
+    cd /opt/ch1ffr3punk && \
+    echo "Cloning Ch1ffr3punk tools..." && \
+    git clone --depth 1 https://github.com/Ch1ffr3punk/oc.git && \
+    git clone --depth 1 https://github.com/Ch1ffr3punk/Nike.git && \
+    git clone --depth 1 https://github.com/Ch1ffr3punk/MicroCrypt.git && \
+    git clone --depth 1 https://github.com/Ch1ffr3punk/yubisigner.git && \
+    git clone --depth 1 https://github.com/Ch1ffr3punk/yubicrypt.git && \
+    echo "Ch1ffr3punk tools cloned successfully"
+
+# ============================================================================
+# USER & DIRECTORIES SETUP
+# ============================================================================
+
+# Fake resolvconf for NetworkManager compatibility
+RUN printf '#!/bin/bash\nexit 0\n' > /usr/local/bin/resolvconf && chmod +x /usr/local/bin/resolvconf
+
+# Create user bqo
+RUN useradd -m -s /bin/bash -G sudo,audio,video,plugdev bqo && \
+    echo "bqo ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/bqo && chmod 0440 /etc/sudoers.d/bqo
+
+# Add to wireshark group if exists
+RUN if getent group wireshark > /dev/null 2>&1; then usermod -aG wireshark bqo; fi
+
+# Create directories for bqo user
+RUN mkdir -p /home/bqo/.config/{openbox,tint2,rofi,conky,Thunar,gtk-3.0,amneziawg,picom} \
+    /home/bqo/.bqo_keys/recipients /home/bqo/bin /home/bqo/shared_exchange \
+    /home/bqo/.local/share/applications /home/bqo/.cache /home/bqo/.gnupg /home/bqo/Desktop \
+    /home/bqo/.awg && \
+    chmod 700 /home/bqo/.gnupg /home/bqo/.bqo_keys /home/bqo/.awg
+
+# ============================================================================
+# SYSTEM CONFIGURATIONS
+# ============================================================================
+
+# Tor configuration
+RUN mkdir -p /etc/tor && printf 'SocksPort 9050\nDNSPort 5353\nAutomapHostsOnResolve 1\nAutomapHostsSuffixes .onion,.exit\nVirtualAddrNetworkIPv4 10.192.0.0/10\nTransPort 9040\nLog notice stderr\n' > /etc/tor/torrc
+
+# NetworkManager configuration (WiFi enabled)
+RUN mkdir -p /etc/NetworkManager && \
+    printf '[main]\nplugins=ifupdown,keyfile\n\n[ifupdown]\nmanaged=true\n\n[device]\nwifi.scan-rand-mac-address=yes\n\n[connection]\nwifi.powersave=2\n' > /etc/NetworkManager/NetworkManager.conf
+
+# ============================================================================
+# COPY BQO CONFIGURATIONS
+# ============================================================================
+
+# System configs
+COPY config/dnscrypt-proxy.toml /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+COPY config/sysctl.conf /etc/sysctl.d/99-bqo.conf
+
+# Systemd services
+COPY config/systemd/amneziawg-autoconnect.service /etc/systemd/system/amneziawg-autoconnect.service
+
+# NetworkManager dispatcher for AmneziaWG auto-connect
+RUN mkdir -p /etc/NetworkManager/dispatcher.d
+COPY config/network/99-awg-autoconnect /etc/NetworkManager/dispatcher.d/99-awg-autoconnect
+RUN chmod +x /etc/NetworkManager/dispatcher.d/99-awg-autoconnect
+
+# Scripts
+COPY --chown=bqo:bqo scripts/system/*.sh /home/bqo/bin/
+COPY --chown=bqo:bqo scripts/network/*.sh /home/bqo/bin/
+COPY --chown=bqo:bqo scripts/desktop/*.sh /home/bqo/bin/
+COPY --chown=bqo:bqo scripts/security/*.sh /home/bqo/bin/
+COPY --chown=bqo:bqo scripts/utils/*.sh /home/bqo/bin/
+
+# User config files
+COPY --chown=bqo:bqo config/Thunar/uca.xml /home/bqo/.config/Thunar/
+COPY --chown=bqo:bqo config/conky/conky.conf /home/bqo/.config/conky/
+COPY --chown=bqo:bqo config/gtk-3.0/settings.ini /home/bqo/.config/gtk-3.0/
+COPY --chown=bqo:bqo config/amneziawg/amneziawg.conf.template /home/bqo/.config/amneziawg/
+COPY --chown=bqo:bqo config/applications/*.desktop /home/bqo/.local/share/applications/
+COPY --chown=bqo:bqo config/wallpaper.png /home/bqo/.config/wallpaper.png
+COPY --chown=bqo:bqo config/motd.sh /home/bqo/.config/motd.sh
+COPY --chown=bqo:bqo config/bashrc /home/bqo/.bashrc
+
+# Openbox configurations
+COPY --chown=bqo:bqo config/openbox/ /home/bqo/.config/openbox/
+COPY --chown=bqo:bqo config/tint2/ /home/bqo/.config/tint2/
+COPY --chown=bqo:bqo config/rofi/ /home/bqo/.config/rofi/
+COPY --chown=bqo:bqo config/picom/ /home/bqo/.config/picom/
+
+# HexChat configuration (Tor + Onion IRC)
+COPY --chown=bqo:bqo config/hexchat/ /home/bqo/.config/hexchat/
+
+# ============================================================================
+# FINALIZATION
+# ============================================================================
+
+# Make scripts executable and create symlinks
+RUN chmod +x /home/bqo/bin/*.sh && \
+    for cmd in tor nym clearnet i2p awg status panic action; do \
+        ln -sf /home/bqo/bin/bqo-${cmd}.sh /home/bqo/bin/bqo-${cmd} 2>/dev/null || true; \
+    done && \
+    ln -sf /home/bqo/bin/startx-bqo.sh /home/bqo/bin/startx-bqo && \
+    ln -sf /home/bqo/bin/check-ip.sh /home/bqo/bin/check-ip && \
+    chmod +x /home/bqo/.config/motd.sh 2>/dev/null || true
+
+# Desktop symlinks and shared directory permissions
+RUN ln -sf /home/bqo/shared_exchange /home/bqo/Desktop/shared_exchange && \
+    chown -R bqo:bqo /home/bqo && \
+    chown -R bqo:bqo /opt/ch1ffr3punk && \
+    chmod 755 /home/bqo/shared_exchange
+
+# Enable services (will be activated on first boot)
+RUN systemctl enable amneziawg-autoconnect.service 2>/dev/null || true && \
+    systemctl enable NetworkManager.service 2>/dev/null || true
+
+# Final verification
+RUN echo "=== FINAL VERIFICATION ===" && \
+    echo "AmneziaWG:" && ls -la /usr/local/bin/awg* /usr/local/bin/amneziawg* && \
+    echo "Nym:" && ls -la /usr/local/bin/nym* 2>/dev/null || echo "Nym not found" && \
+    echo "DNSCrypt:" && ls -la /usr/local/bin/dnscrypt* && \
+    echo "Development tools:" && \
+    python3 --version && \
+    /usr/local/go/bin/go version && \
+    node --version && npm --version && \
+    rustc --version 2>/dev/null || echo "Rust not in PATH yet" && \
+    perl --version | head -2 && \
+    echo "Ch1ffr3punk tools:" && ls -d /opt/ch1ffr3punk/*
+
+# ============================================================================
+# ENVIRONMENT & ENTRYPOINT
+# ============================================================================
+
+ENV DISPLAY=:1
+ENV GOPATH=/home/bqo/go
+ENV PATH="/home/bqo/bin:/home/bqo/.local/bin:/home/bqo/.cargo/bin:/usr/local/go/bin:${GOPATH}/bin:${PATH}"
+ENV WG_QUICK_USERSPACE_IMPLEMENTATION=/usr/local/bin/amneziawg-go
+
+# Declare shared volume
+VOLUME ["/home/bqo/shared_exchange"]
+
+WORKDIR /home/bqo
+USER bqo
+
+CMD ["/bin/bash"]

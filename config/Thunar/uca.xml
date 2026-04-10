@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+
+<!-- ============================================================ -->
+<!-- FILES ONLY - Single or Multiple                              -->
+<!-- ============================================================ -->
+
+<action>
+	<icon>dialog-password</icon>
+	<name>🔐 Encrypt File(s)</name>
+	<unique-id>bqo-encrypt-file</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh encrypt %F | zenity --text-info --title="BQO Encrypt" --width=500 --height=400; true</command>
+	<description>Encrypt selected file(s) with age</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>dialog-password</icon>
+	<name>🔓 Decrypt File(s)</name>
+	<unique-id>bqo-decrypt-file</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh decrypt %F | zenity --text-info --title="BQO Decrypt" --width=500 --height=400; true</command>
+	<description>Decrypt .age file(s)</description>
+	<patterns>*.age</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>certificate</icon>
+	<name>✍️ Sign File(s)</name>
+	<unique-id>bqo-sign-file</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh sign %F | zenity --text-info --title="BQO Sign" --width=500 --height=300; true</command>
+	<description>Create digital signature(s)</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>dialog-ok</icon>
+	<name>✅ Verify Signature(s)</name>
+	<unique-id>bqo-verify-file</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh verify %F | zenity --text-info --title="BQO Verify" --width=500 --height=300; true</command>
+	<description>Verify .sig signature file(s)</description>
+	<patterns>*.sig</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>edit-delete</icon>
+	<name>🗑️ Secure Delete</name>
+	<unique-id>bqo-wipe-file</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh wipe %F</command>
+	<description>Securely wipe selected file(s)</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>package-x-generic</icon>
+	<name>📦🔐 Combine &amp; Encrypt</name>
+	<unique-id>bqo-combine-encrypt</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh combine-encrypt %F</command>
+	<description>Combine multiple files into one encrypted archive</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>dialog-information</icon>
+	<name>#️⃣ Checksums</name>
+	<unique-id>bqo-checksums</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh checksums %F | zenity --text-info --title="BQO Checksums" --width=600 --height=400; true</command>
+	<description>Show SHA256 + MD5 of selected file(s)</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>view-refresh</icon>
+	<name>🔍 Compare Hashes (2 files)</name>
+	<unique-id>bqo-hash-compare</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh hash-compare %F | zenity --text-info --title="BQO Hash Compare" --width=500 --height=300; true</command>
+	<description>Compare SHA256 of exactly 2 selected files</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>edit-clear</icon>
+	<name>🧹 Strip Metadata</name>
+	<unique-id>bqo-strip-meta</unique-id>
+	<command>/home/bqo/bin/bqo-action.sh strip-meta %F | zenity --text-info --title="BQO Strip Metadata" --width=500 --height=400; true</command>
+	<description>Remove EXIF/metadata via mat2</description>
+	<patterns>*</patterns>
+	<other-files/>
+</action>
+
+<!-- ============================================================ -->
+<!-- DIRECTORIES ONLY                                             -->
+<!-- ============================================================ -->
+
+<action>
+	<icon>folder-locked</icon>
+	<name>📁🔐 Encrypt Directory</name>
+	<unique-id>bqo-encrypt-dir</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh encrypt-dir %f</command>
+	<description>Encrypt directory to .tar.age</description>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+
+<action>
+	<icon>folder</icon>
+	<name>📁🔓 Decrypt Archive</name>
+	<unique-id>bqo-decrypt-dir</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh decrypt-dir %f</command>
+	<description>Decrypt .tar.age archive</description>
+	<patterns>*.tar.age</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>edit-delete</icon>
+	<name>📁🗑️ Secure Wipe Directory</name>
+	<unique-id>bqo-wipe-dir</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh wipe-dir %f</command>
+	<description>Securely wipe entire directory</description>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+
+<!-- ============================================================ -->
+<!-- UTILITIES                                                    -->
+<!-- ============================================================ -->
+
+<action>
+	<icon>security-high</icon>
+	<name>🔑 Generate Keys</name>
+	<unique-id>bqo-keygen</unique-id>
+	<command>xfce4-terminal -x /home/bqo/bin/bqo-action.sh keygen</command>
+	<description>Generate age encryption keypair</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+</action>
+
+</actions>

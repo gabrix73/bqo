@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Jitsi Meet Video Conference
+Comment=Encrypted video conferencing
+Exec=torbrowser-launcher https://jitsi.virebent.art
+Icon=camera-video
+Type=Application
+Categories=Network;VideoConference;
+Terminal=false
+StartupNotify=true

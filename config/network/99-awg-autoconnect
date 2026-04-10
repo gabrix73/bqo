@@ -1,0 +1,48 @@
+#!/bin/bash
+# NetworkManager dispatcher script for AmneziaWG auto-connect
+# Install to: /etc/NetworkManager/dispatcher.d/99-awg-autoconnect
+# Make executable: chmod +x /etc/NetworkManager/dispatcher.d/99-awg-autoconnect
+
+# Only execute on interface up events
+if [ "$2" != "up" ]; then
+  exit 0
+fi
+
+# Wait for network stabilization
+sleep 2
+
+# Check if awg0 interface already exists
+if ip link show awg0 &>/dev/null; then
+  logger "AmneziaWG: awg0 already connected"
+  exit 0
+fi
+
+# Set environment variable for userspace implementation
+export WG_QUICK_USERSPACE_IMPLEMENTATION=/usr/local/bin/amneziawg-go
+
+# Path to AmneziaWG configuration
+AWG_CONFIG="/home/bqo/.awg/awg0.conf"
+
+# Check if config exists
+if [ ! -f "$AWG_CONFIG" ]; then
+  logger "AmneziaWG: Config not found at $AWG_CONFIG"
+  exit 1
+fi
+
+# Bring up AmneziaWG interface
+logger "AmneziaWG: Auto-connecting via $AWG_CONFIG"
+/usr/local/bin/awg-quick up "$AWG_CONFIG" 2>&1 | logger -t awg-autoconnect
+
+# Verify connection
+if ip link show awg0 &>/dev/null; then
+  logger "AmneziaWG: Successfully connected (awg0 up)"
+
+  # Optional: Show external IP
+  EXTERNAL_IP=$(curl -s --max-time 5 https://api.ipify.org 2>/dev/null)
+  if [ -n "$EXTERNAL_IP" ]; then
+    logger "AmneziaWG: External IP is $EXTERNAL_IP"
+  fi
+else
+  logger "AmneziaWG: Failed to bring up awg0 interface"
+  exit 1
+fi

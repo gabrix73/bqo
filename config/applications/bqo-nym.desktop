@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🔀 Nym Mixnet
+Comment=Route traffic through Nym
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-nym.sh
+Icon=network-transmit
+Terminal=false
+Categories=Network;Security;

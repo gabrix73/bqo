@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=XMPP/Jabber Account Registration
+Comment=Register new XMPP account at tcpreset.net
+Exec=torbrowser-launcher https://jabber.tcpreset.net/register/
+Icon=system-users
+Type=Application
+Categories=Network;InstantMessaging;
+Terminal=false
+StartupNotify=true

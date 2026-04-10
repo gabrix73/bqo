@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🧅 Tor Mode
+Comment=Route traffic through Tor
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-tor.sh
+Icon=security-high
+Terminal=false
+Categories=Network;Security;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🚨 PANIC
+Comment=Emergency data destruction
+Exec=xfce4-terminal -e /home/bqo/bin/bqo-panic.sh
+Icon=dialog-warning
+Terminal=false
+Categories=Security;

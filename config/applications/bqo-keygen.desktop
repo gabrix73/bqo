@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🔑 Generate Keys
+Comment=Generate encryption keypair
+Exec=xfce4-terminal --hold -e "/home/bqo/bin/bqo-action.sh keygen"
+Icon=dialog-password
+Terminal=false
+Categories=Security;

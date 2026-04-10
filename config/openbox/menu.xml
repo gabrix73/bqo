@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BQO Openbox Root Menu -->
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="BQO - Boîte Qui Oublie">
+    <!-- Applications -->
+    <item label="Terminal">
+      <action name="Execute">
+        <command>xfce4-terminal</command>
+      </action>
+    </item>
+    <item label="File Manager">
+      <action name="Execute">
+        <command>thunar</command>
+      </action>
+    </item>
+    <item label="Text Editor">
+      <action name="Execute">
+        <command>mousepad</command>
+      </action>
+    </item>
+    <item label="Calculator">
+      <action name="Execute">
+        <command>galculator</command>
+      </action>
+    </item>
+
+    <separator/>
+
+    <!-- Network Mode Submenu -->
+    <menu id="network-menu" label="Network Mode">
+      <item label="Tor (Anonymity)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/bqo-tor.sh"</command>
+        </action>
+      </item>
+      <item label="AmneziaWG (VPN)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/bqo-awg.sh"</command>
+        </action>
+      </item>
+      <item label="Nym Mixnet">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/bqo-nym.sh"</command>
+        </action>
+      </item>
+      <item label="I2P (Garlic)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/bqo-i2p.sh"</command>
+        </action>
+      </item>
+      <item label="Clearnet">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/bqo-clearnet.sh"</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Network Status">
+        <action name="Execute">
+          <command>xfce4-terminal --hold -e "/home/bqo/bin/bqo-status.sh"</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+
+    <!-- Browsers -->
+    <menu id="browsers-menu" label="Browsers">
+      <item label="Tor Browser">
+        <action name="Execute">
+          <command>torbrowser-launcher</command>
+        </action>
+      </item>
+      <item label="Falkon (Qt Browser)">
+        <action name="Execute">
+          <command>falkon</command>
+        </action>
+      </item>
+      <item label="Chromium">
+        <action name="Execute">
+          <command>chromium --incognito</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Communication -->
+    <menu id="communication-menu" label="Communication">
+      <item label="Gajim (XMPP)">
+        <action name="Execute">
+          <command>gajim</command>
+        </action>
+      </item>
+      <item label="HexChat (IRC Desktop)">
+        <action name="Execute">
+          <command>hexchat</command>
+        </action>
+      </item>
+      <item label="Anonymous IRC (Web)">
+        <action name="Execute">
+          <command>gtk-launch anonymous-irc</command>
+        </action>
+      </item>
+      <item label="NoShiTalk Chat (Onion)">
+        <action name="Execute">
+          <command>gtk-launch noshitalk</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="OnionShare File Transfer">
+        <action name="Execute">
+          <command>onionshare-gui</command>
+        </action>
+      </item>
+      <item label="VaporDrop (up to 1GB)">
+        <action name="Execute">
+          <command>gtk-launch vapordrop</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Register XMPP Account">
+        <action name="Execute">
+          <command>gtk-launch jabber-register</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Web Services -->
+    <menu id="webservices-menu" label="Web Services">
+      <item label="SearXNG Web Search">
+        <action name="Execute">
+          <command>gtk-launch searxng</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="CryptPad Office Suite">
+        <action name="Execute">
+          <command>gtk-launch cryptpad</command>
+        </action>
+      </item>
+      <item label="Jitsi Video Conference">
+        <action name="Execute">
+          <command>gtk-launch jitsi</command>
+        </action>
+      </item>
+      <item label="Forbidden Archives Blog">
+        <action name="Execute">
+          <command>gtk-launch forbidden-archives</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="VFACE Identicons">
+        <action name="Execute">
+          <command>gtk-launch vface-identicons</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Usenet Reader (Onion)">
+        <action name="Execute">
+          <command>gtk-launch usenet-reader</command>
+        </action>
+      </item>
+      <item label="YAMN Anonymous Remailer">
+        <action name="Execute">
+          <command>gtk-launch yamn-remailer</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Privacy Tools -->
+    <menu id="privacy-tools-menu" label="Privacy Tools">
+      <item label="Tomb (Crypto Containers)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "tomb --help"</command>
+        </action>
+      </item>
+      <item label="Steghide (Steganography)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "steghide --help"</command>
+        </action>
+      </item>
+      <item label="QR Code Generator">
+        <action name="Execute">
+          <command>xfce4-terminal -e "qrencode --help"</command>
+        </action>
+      </item>
+      <item label="Recoll (Search Engine)">
+        <action name="Execute">
+          <command>recoll</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Encrypt File(s) - Thunar">
+        <action name="Execute">
+          <command>thunar</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- System Tools -->
+    <menu id="system-menu" label="System Tools">
+      <item label="Task Manager (htop)">
+        <action name="Execute">
+          <command>xfce4-terminal -e htop</command>
+        </action>
+      </item>
+      <item label="Disk Usage (ncdu)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "ncdu /home/bqo"</command>
+        </action>
+      </item>
+      <item label="Open Files (lsof)">
+        <action name="Execute">
+          <command>xfce4-terminal --hold -e "sudo lsof -i"</command>
+        </action>
+      </item>
+      <item label="File Search (plocate)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "bash -c 'read -p \"Search: \" q; plocate \$q | less'"</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Network Connections">
+        <action name="Execute">
+          <command>nm-connection-editor</command>
+        </action>
+      </item>
+      <item label="ACL Permissions">
+        <action name="Execute">
+          <command>xfce4-terminal -e "bash -c 'echo \"getfacl: view ACL\"; echo \"setfacl: set ACL\"; bash'"</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Ch1ffr3punk Tools -->
+    <menu id="ch1ffr3punk-menu" label="Ch1ffr3punk Tools">
+      <item label="Build/Compile Tools">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/bin/ch1ffr3punk-build.sh"</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="OC Mixnet Client (GUI)">
+        <action name="Execute">
+          <command>/home/bqo/.local/bin/ocmix-GUI-client</command>
+        </action>
+      </item>
+      <item label="OC Mixnet Client (CLI)">
+        <action name="Execute">
+          <command>xfce4-terminal -e "/home/bqo/.local/bin/ocmix-client --help"</command>
+        </action>
+      </item>
+      <item label="Nike Mailer">
+        <action name="Execute">
+          <command>/home/bqo/.local/bin/Nike</command>
+        </action>
+      </item>
+      <item label="MicroCrypt">
+        <action name="Execute">
+          <command>/home/bqo/.local/bin/MicroCrypt</command>
+        </action>
+      </item>
+      <item label="yubisigner">
+        <action name="Execute">
+          <command>/home/bqo/.local/bin/yubisigner</command>
+        </action>
+      </item>
+      <item label="yubicrypt">
+        <action name="Execute">
+          <command>/home/bqo/.local/bin/yubicrypt</command>
+        </action>
+      </item>
+      <separator/>
+      <item label="Open Tools Directory">
+        <action name="Execute">
+          <command>thunar /opt/ch1ffr3punk</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Virtual Keyboard -->
+    <item label="Virtual Keyboard (Florence)">
+      <action name="Execute">
+        <command>florence</command>
+      </action>
+    </item>
+
+    <separator/>
+
+    <!-- PANIC Button -->
+    <item label="PANIC - Emergency Shutdown">
+      <action name="Execute">
+        <command>/home/bqo/bin/bqo-panic.sh</command>
+      </action>
+    </item>
+
+    <separator/>
+
+    <!-- Window Management -->
+    <menu id="window-menu" label="Windows">
+      <item label="Iconify All">
+        <action name="Execute">
+          <command>wmctrl -k on</command>
+        </action>
+      </item>
+      <item label="Close All">
+        <action name="Execute">
+          <command>wmctrl -c :ACTIVE:</command>
+        </action>
+      </item>
+    </menu>
+
+    <separator/>
+
+    <!-- Openbox Controls -->
+    <item label="Reconfigure Openbox">
+      <action name="Reconfigure"/>
+    </item>
+    <item label="Restart Openbox">
+      <action name="Restart"/>
+    </item>
+
+    <separator/>
+
+    <item label="Exit">
+      <action name="Exit">
+        <prompt>yes</prompt>
+      </action>
+    </item>
+  </menu>
+</openbox_menu>

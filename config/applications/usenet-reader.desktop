@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Usenet Reader (Onion)
+Comment=Anonymous Usenet newsgroup reader
+Exec=torbrowser-launcher http://qgaswy4ebtrhaargqvoboutky7xoyyx5rq5nhydixemkniresdze5dyd.onion:8043/
+Icon=internet-news-reader
+Type=Application
+Categories=Network;News;
+Terminal=false
+StartupNotify=true
